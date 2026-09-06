@@ -1,6 +1,6 @@
-# 📸 PDF a Imágenes Online Gratis — Convertir PDF a JPG PNG
+# PDF to Images — Free Online Tool
 
-**Free PDF to Images converter.** Convert every PDF page to a high-resolution JPG or PNG image. Choose scale (1x, 1.5x, 2x, 3x), preview the gallery and download all images at once. No sign-up, no ads, 100% client-side.
+**PDF to Images.** Convert each PDF page to JPG or PNG. 1x, 2x or 3x resolution. No sign-up. No sign-up, no ads, 100% client-side.
 
 🌐 **Demo en vivo / Live demo:** [miguelacm.es/tools/pdf-to-images](https://miguelacm.es/tools/pdf-to-images)
 
@@ -13,14 +13,9 @@
 
 ## ✨ Features
 
-- 📸 **JPEG y PNG / JPEG and PNG:** JPEG for smaller files with white background; PNG for lossless with transparency
-- 🔍 **4 escalas / 4 scale factors:** 1x (standard), 1.5x, 2x (recommended), 3x (print quality)
-- 📊 **Barra de progreso / Progress bar:** Shows page-by-page rendering progress
-- 🖼️ **Galería / Gallery:** Preview all converted pages in a responsive grid
-- ⬇️ **Descarga masiva / Bulk download:** Download all images at once with staggered 80ms intervals
-- 💾 **Descarga individual / Individual download:** Download any single page from the hover overlay
-- 🔒 **Sin servidor / Zero server:** Rendered in browser via PDF.js (Mozilla) — your PDF never leaves your device
-- 📦 **Embebible / Embeddable:** Use as iframe on any website
+- **🖼️ JPG or PNG:** Export every page as an image at 1x, 2x or 3x resolution.
+- **📦 Batch output:** All pages download together so nothing gets lost.
+- **🔒 100% private:** Rendering happens locally with pdf.js.
 
 ---
 
@@ -39,13 +34,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://miguelacm.es/tools/pdf-to-images
+NEXT_PUBLIC_EMBED_URL=https://miguelacm.es/embed/pdf-to-images
 ```
 
 ---
 
 ## 📦 Embed on your website
-
-### Iframe (plug & play)
 
 ```html
 <iframe
@@ -62,11 +56,11 @@ NEXT_PUBLIC_SITE_URL=https://miguelacm.es/tools/pdf-to-images
 
 ```html
 <a href="https://miguelacm.es/tools/pdf-to-images" target="_blank" rel="noopener">
-  PDF a imágenes gratis por MACM
+  PDF to Images — free tool by MACM
 </a>
 ```
 
-> 💡 The link option generates a real backlink that benefits the project. Recommended if your platform supports custom HTML.
+> 💡 The link option generates a real backlink that benefits the project.
 
 ---
 
@@ -74,12 +68,12 @@ NEXT_PUBLIC_SITE_URL=https://miguelacm.es/tools/pdf-to-images
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Next.js](https://nextjs.org) | 16 | React framework + SSG |
+| [Next.js](https://nextjs.org) | 16 | React framework |
 | [TypeScript](https://www.typescriptlang.org) | 5 | Type safety |
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Styling |
-| [pdf-lib](https://github.com/Hopding/pdf-lib) | 1 | PDF page count reading |
-| [pdfjs-dist](https://github.com/mozilla/pdf.js) | 5 | PDF page rendering to canvas |
 | [react-icons](https://react-icons.github.io/react-icons/) | 5 | Icons |
+| `pdf-lib` | — | Core logic |
+| `pdfjs-dist` | — | Core logic |
 
 ---
 

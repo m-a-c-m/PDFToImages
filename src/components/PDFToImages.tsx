@@ -65,15 +65,24 @@ export default function PDFToImages({ locale = "es" }: Props) {
         const page = await pdfDoc.getPage(i);
         const viewport = page.getViewport({ scale });
         const canvas = document.createElement("canvas");
-        canvas.width = Math.round(viewport.width);
-        canvas.height = Math.round(viewport.height);
-        if (format === "jpeg") {
-          const ctx = canvas.getContext("2d")!;
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
         await page.render({ canvas, viewport }).promise;
-        const dataUrl = canvas.toDataURL(format === "jpeg" ? "image/jpeg" : "image/png", format === "jpeg" ? 0.9 : undefined);
+
+        let dataUrl: string;
+        if (format === "jpeg") {
+          const out = document.createElement("canvas");
+          out.width = canvas.width;
+          out.height = canvas.height;
+          const ctx = out.getContext("2d")!;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, out.width, out.height);
+          ctx.drawImage(canvas, 0, 0);
+          dataUrl = out.toDataURL("image/jpeg", 0.92);
+        } else {
+          dataUrl = canvas.toDataURL("image/png");
+        }
+
         result.push({ pageNum: i, dataUrl });
         setProgress(Math.round((i / count) * 100));
       }
